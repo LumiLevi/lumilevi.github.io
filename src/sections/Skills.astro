@@ -1,0 +1,22 @@
+---
+import SectionHeading from "../components/SectionHeading.astro";
+const groups = [
+  { title: "Game Engines", items: ["Unreal Engine 5", "Unity", "Roblox Studio"] },
+  { title: "Programming", items: ["C++", "C#", "Blueprints", "Luau"] },
+  { title: "Tools & Workflow", items: ["Git", "Perforce", "Visual Studio", "Rider"] }
+];
+---
+<section class="section-pad section-muted" id="skills">
+  <div class="container">
+    <SectionHeading eyebrow="02 / TOOLKIT" title="Skills & technologies" description="A snapshot of the tools and technologies I use. Adjust these to reflect your actual experience." />
+    <div class="skill-grid">
+      {groups.map((group, index) => (
+        <article class="skill-card" data-reveal>
+          <span class="skill-index">0{index + 1}</span>
+          <h3>{group.title}</h3>
+          <div class="tag-list">{group.items.map((item) => <span class="tag">{item}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

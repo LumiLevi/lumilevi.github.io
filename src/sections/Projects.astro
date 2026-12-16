@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import SectionHeading from "../components/SectionHeading.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Carousel from "../components/Carousel.astro";
+
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.order - b.data.order);
+const featuredProjects = projects.filter((project) => project.data.featured);
+const otherProjects = projects.filter((project) => !project.data.featured);
+---
+<section class="section-pad" id="projects">
+  <div class="container">
+    <SectionHeading eyebrow="03 / SELECTED WORK" title="Projects I've worked on" description="A selection of projects, prototypes and systems. Each project is stored as its own content file." />
+    <div class="projects-topline">
+      <p><span class="status-dot"></span> FEATURED PROJECTS</p>
+      <span>{featuredProjects.length} PROJECTS</span>
+    </div>
+    <Carousel label="Featured projects">
+      {featuredProjects.map((project) => (
+        <ProjectCard
+          title={project.data.title}
+          summary={project.data.summary}
+          category={project.data.category}
+          engine={project.data.engine}
+          languages={project.data.languages}
+          year={project.data.year}
+          thumbnail={project.data.thumbnail}
+          featured={project.data.featured}
+        />
+      ))}
+    </Carousel>
+    {otherProjects.length > 0 && (
+      <>
+        <div class="projects-topline other-projects-heading"><p>MORE PROJECTS</p></div>
+        <div class="project-grid">
+          {otherProjects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              summary={project.data.summary}
+              category={project.data.category}
+              engine={project.data.engine}
+              languages={project.data.languages}
+              year={project.data.year}
+              thumbnail={project.data.thumbnail}
+            />
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</section>

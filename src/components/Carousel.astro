@@ -1,0 +1,33 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = "Project carousel" } = Astro.props;
+---
+<div class="carousel-shell" aria-label={label}>
+  <div class="carousel-controls">
+    <button class="carousel-button" type="button" data-carousel-prev aria-label="Scroll projects left">←</button>
+    <button class="carousel-button" type="button" data-carousel-next aria-label="Scroll projects right">→</button>
+  </div>
+  <div class="project-track" data-carousel-track>
+    <slot />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".carousel-shell").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+    const previous = carousel.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const next = carousel.querySelector<HTMLButtonElement>("[data-carousel-next]");
+
+    const move = (direction: number) => {
+      if (!track) return;
+      const card = track.querySelector<HTMLElement>(".project-card");
+      const distance = card ? card.getBoundingClientRect().width + 20 : 320;
+      track.scrollBy({ left: distance * direction, behavior: "smooth" });
+    };
+
+    previous?.addEventListener("click", () => move(-1));
+    next?.addEventListener("click", () => move(1));
+  });
+</script>
